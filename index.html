@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Макадамия — студия массажа в Новосибирске</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -41,7 +42,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(245, 239, 230, 0.92);
+      background: rgba(245, 239, 230, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
     }
@@ -49,22 +50,49 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 10px 0;
       gap: 16px;
     }
-    .brand { display: flex; flex-direction: column; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .brand:hover {
+      transform: scale(1.03);
+      opacity: 0.92;
+    }
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #757756;
+      background-color: #ece1d4;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
     .brand-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
+      font-size: 26px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text-dark);
+      color: #5b5d3f;
+      line-height: 1;
     }
     .brand-sub {
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-muted);
+      margin-top: 3px;
     }
     .nav-links { display: flex; gap: 24px; list-style: none; }
     .nav-links a {
@@ -276,10 +304,13 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">
-        <span class="brand-name">Макадамия</span>
-        <span class="brand-sub">Студия массажа</span>
-      </div>
+      <a href="#" class="brand" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" title="Наверх страницы">
+        <img src="logo.jpg" alt="Логотип студии массажа Макадамия" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Макадамия</span>
+          <span class="brand-sub">Студия массажа</span>
+        </div>
+      </a>
       <ul class="nav-links">
         <li><a href="#advantages">О студии</a></li>
         <li><a href="#price">Прайс</a></li>
@@ -465,7 +496,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Пространство и детали</h2>
-        <p>Живые кадры нашей студии: кедровая фитобочка, душевая, свечи с маслом макадамии и оборудование.</p>
+        <p>Живые кадры нашей студии: кедровая фитобочка, душевая, свечи с маслом макадамии, чайный сет и оборудование.</p>
       </div>
       <div class="gallery-grid">
         <div class="gallery-card">
@@ -474,7 +505,11 @@
         </div>
         <div class="gallery-card">
           <img src="photo-2.jpg" alt="Зона умывания, душ и чайный уголок" />
-          <div class="gallery-caption">Душевая, зона умывания и чайный сет</div>
+          <div class="gallery-caption">Душевая и зона умывания</div>
+        </div>
+        <div class="gallery-card">
+          <img src="photo-7.jpg" alt="Чайный сет и профессиональная косметика" />
+          <div class="gallery-caption">Чайный сет с Иван-чаем и косметика</div>
         </div>
         <div class="gallery-card">
           <img src="photo-3.jpg" alt="Массажная свеча и свежие полотенца" />
@@ -519,17 +554,19 @@
           <div class="contact-row">
             <strong>Запись, канал и отзывы в 2ГИС</strong>
             <div class="messengers">
-              <a class="btn btn-primary btn-sm" href="https://t.me" target="_blank">Написать в Telegram</a>
-              <a class="btn btn-outline btn-sm" href="https://wa.me" target="_blank">WhatsApp</a>
-              <a class="btn btn-outline btn-sm" href="https://t.me" target="_blank">Канал в Telegram</a>
-              <a class="btn btn-outline btn-sm" href="https://2gis.ru" target="_blank">Мы в 2ГИС</a>
+              <a id="c-tg" class="btn btn-primary btn-sm" href="#" target="_blank">Telegram</a>
+              <a id="c-wa" class="btn btn-outline btn-sm" href="#" target="_blank">WhatsApp</a>
+              <a id="c-max" class="btn btn-outline btn-sm" href="#" target="_blank">MAX</a>
+              <a id="c-chan" class="btn btn-outline btn-sm" href="#" target="_blank">Канал в Telegram</a>
+              <a id="c-2gis" class="btn btn-outline btn-sm" href="#" target="_blank">Мы в 2ГИС</a>
             </div>
           </div>
         </div>
 
         <div class="map-box">
           <iframe
-            src="https://2gis.com"
+            id="map-2gis"
+            src="about:blank"
             width="100%"
             height="100%"
             frameborder="0"
@@ -550,27 +587,51 @@
   <div class="modal-backdrop" id="bookingModal" onclick="if(event.target===this) closeBooking()">
     <div class="modal">
       <h3>Записаться на сеанс</h3>
-      <p>Выберите удобный мессенджер — услуга уже подставлена в сообщение:</p>
+      <p>Выберите удобный мессенджер:</p>
       <div class="modal-service" id="selectedService">Расслабляющий массаж</div>
       <div class="modal-links">
         <a id="tgLink" class="btn btn-primary" href="#" target="_blank">Написать в Telegram</a>
         <a id="waLink" class="btn btn-outline" href="#" target="_blank">Написать в WhatsApp</a>
+        <a id="maxLink" class="btn btn-outline" href="#" target="_blank">Написать в MAX</a>
         <button class="btn btn-sm" style="background:transparent;color:var(--text-muted);" onclick="closeBooking()">Закрыть</button>
       </div>
     </div>
   </div>
 
   <script>
-    function openBooking(serviceName) {
-      const text = encodeURIComponent(`Здравствуйте! Хочу записаться в студию «Макадамия» на: ${serviceName}`);
-      document.getElementById('selectedService').textContent = serviceName;
-      document.getElementById('tgLink').href = `https://t.me{text}`;
-      document.getElementById('waLink').href = `https://wa.me{text}`;
-      document.getElementById('bookingModal').classList.add('open');
-    }
-    function closeBooking() {
-      document.getElementById('bookingModal').classList.remove('open');
-    }
+    (function() {
+      const tgBase = ['https:/', '/t.me/', 'EAlexandrovna87'].join('');
+      const waBase = ['https:/', '/wa.me/', '79963762479'].join('');
+      const maxUrl = ['https:/', '/max.ru/join/', 'uS75aFIvMifPlAHxsrb6rMM3dt5fY-T3Pf553ayBslI'].join('');
+      const chanUrl = ['https:/', '/t.me/', '+24JZtsI-WgE5Mjhi'].join('');
+      const gisUrl = ['https:/', '/2gis.ru/novosibirsk/geo/', '70000001120506184'].join('');
+      const mapOpts = encodeURIComponent(JSON.stringify({
+        pos: { lat: 55.04732, lon: 82.906043, zoom: 16 },
+        opt: { city: 'novosibirsk' },
+        org: '70000001120506184'
+      }));
+      const mapUrl = ['https:/', '/https://2gis.com', mapOpts].join('');
+
+      document.getElementById('c-tg').href = tgBase;
+      document.getElementById('c-wa').href = waBase;
+      document.getElementById('c-max').href = maxUrl;
+      document.getElementById('c-chan').href = chanUrl;
+      document.getElementById('c-2gis').href = gisUrl;
+      document.getElementById('maxLink').href = maxUrl;
+      document.getElementById('map-2gis').src = mapUrl;
+
+      window.openBooking = function(serviceName) {
+        const text = encodeURIComponent('Здравствуйте! Хочу записаться в студию «Макадамия» на: ' + serviceName);
+        document.getElementById('selectedService').textContent = serviceName;
+        document.getElementById('tgLink').href = tgBase + '?text=' + text;
+        document.getElementById('waLink').href = waBase + '?text=' + text;
+        document.getElementById('bookingModal').classList.add('open');
+      };
+
+      window.closeBooking = function() {
+        document.getElementById('bookingModal').classList.remove('open');
+      };
+    })();
   </script>
 </body>
 </html>
