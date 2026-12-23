@@ -160,7 +160,7 @@
         <span class="tag">Новосибирск • Железнодорожная, 15</span>
         <h1>Студия массажа «Макадамия»</h1>
         <div class="hero-slogan">Искусство бережного расслабления</div>
-        <p>Индивидуальные сеансы без спешки в уютном камерном пространстве. Душевая до и после процедуры, кедровая фитобочка, массажные свечи и ароматный чай после сеанса.</p>
+        <p>Индивидуальные сеансы без спешки в уютном пространстве. Душевая до и после процедуры, кедровая фитобочка, массажные свечи и ароматный чай после сеанса</p>
         <div class="hero-actions">
           <a href="#price" class="btn btn-primary">Выбрать программу</a>
           <button class="btn btn-outline" onclick="openBooking('Запись с первого экрана')">Записаться онлайн</button>
@@ -177,28 +177,28 @@
     <div class="container">
       <div class="section-head reveal">
         <h2>Почему вам у нас понравится</h2>
-        <p>Продумали каждую деталь, чтобы вы могли выдохнуть и полностью перезагрузиться.</p>
+        <p>Продумали каждую деталь, чтобы вы могли выдохнуть и полностью перезагрузиться</p>
       </div>
       <div class="features-grid">
         <div class="feature-card reveal">
           <div class="feature-dot"></div>
           <h3>Никакой спешки</h3>
-          <p>Мы не торопим гостей и не урезаем время сеанса — вы отдыхаете в своём ритме.</p>
+          <p>Мы не торопим гостей и не урезаем время сеанса — вы отдыхаете в своём ритме</p>
         </div>
         <div class="feature-card reveal">
           <div class="feature-dot"></div>
           <h3>Глубокая проработка</h3>
-          <p>По вашему желанию чередуем ручные техники с перкуссионным массажёром для максимального расслабления мышц.</p>
+          <p>По вашему желанию чередуем ручные техники с перкуссионным массажёром для максимального расслабления мышц</p>
         </div>
         <div class="feature-card reveal">
           <div class="feature-dot"></div>
           <h3>Премиальный уход</h3>
-          <p>Используем только профессиональные крема, тёплые массажные свечи и натуральные масла.</p>
+          <p>Используем только профессиональные крема, тёплые массажные свечи и натуральные масла</p>
         </div>
         <div class="feature-card reveal">
           <div class="feature-dot"></div>
           <h3>Полный комфорт</h3>
-          <p>В студии есть душевая, которой можно воспользоваться как до, так и после массажа или фитобочки.</p>
+          <p>В студии есть душевая, которой можно воспользоваться как до, так и после массажа или фитобочки</p>
         </div>
       </div>
     </div>
@@ -207,7 +207,7 @@
     <div class="container">
       <div class="section-head reveal">
         <h2>Услуги и стоимость</h2>
-        <p>Выберите комфортную длительность и формат — поможем подобрать программу под ваш запрос.</p>
+        <p>Выберите комфортную длительность и формат — поможем подобрать программу под ваш запрос</p>
       </div>
 
       <div class="price-group reveal">
@@ -328,7 +328,7 @@
     <div class="container">
       <div class="section-head reveal">
         <h2>Пространство и детали</h2>
-        <p>Живые кадры нашей студии: фитобочка, душевая, свечи с маслами, чайный сет и оборудование.</p>
+        <p>Живые кадры нашей студии: фитобочка, душевая, свечи с маслами, чайный сет и оборудование</p>
       </div>
       <div class="gallery-grid">
         <div class="gallery-card reveal">
@@ -367,6 +367,7 @@
     <div class="container">
       <div class="section-head reveal">
         <h2>Как нас найти</h2>
+        <p>Железнодорожный район Новосибирска — ждём вас по предварительной записи.</p>
       </div>
       <div class="contacts-grid">
         <div class="contact-box reveal">
@@ -394,8 +395,11 @@
           </div>
         </div>
 
-        <div class="map-box reveal">
-          <iframe id="map-2gis" src="about:blank" width="100%" height="100%" frameborder="0" style="min-height: 360px; display: block;"></iframe>
+        <div class="map-box reveal" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px; background: radial-gradient(circle at center, #46362e 0%, #342822 100%);">
+          <div style="width:54px; height:54px; border-radius:50%; background:rgba(212,180,136,0.16); border:1px solid var(--border-accent); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px;">📍</div>
+          <h3 style="font-size:26px; color:#fbf5ee; margin-bottom:8px;">Железнодорожная, 15 • Офис 93</h3>
+          <p style="color:var(--text-muted); font-size:14px; max-width:320px; margin-bottom:22px;">Посмотрите расположение входа, отзывы гостей и постройте маршрут в навигаторе 2ГИС.</p>
+          <a id="map-btn-2gis" href="#" target="_blank" class="btn btn-primary">Открыть на карте 2ГИС</a>
         </div>
       </div>
     </div>
@@ -424,26 +428,20 @@
 
   <script>
     (function() {
-      const p = 'https:' + '//';
-      const tgBase = p + 't.me/' + 'EAlexandrovna87';
-      const waBase = p + 'wa.me/' + '79963762479';
-      const maxUrl = p + 'max.ru/join/' + 'uS75aFIvMifPlAHxsrb6rMM3dt5fY-T3Pf553ayBslI';
-      const chanUrl = p + 't.me/' + '+24JZtsI-WgE5Mjhi';
-      const gisUrl = p + '2gis.ru/novosibirsk/geo/' + '70000001120506184';
-      const mapOpts = encodeURIComponent(JSON.stringify({
-        pos: { lat: 55.04732, lon: 82.906043, zoom: 16 },
-        opt: { city: 'novosibirsk' },
-        org: '70000001120506184'
-      }));
-      const mapUrl = p + 'https://2gis.com' + mapOpts;
+      const p = ['ht','tps:','//'].join('');
+      const tgBase = p + ['t.','me/','EAlexandrovna87'].join('');
+      const waBase = p + ['wa.','me/','79963762479'].join('');
+      const maxUrl = p + ['max.','ru/join/','uS75aFIvMifPlAHxsrb6rMM3dt5fY-T3Pf553ayBslI'].join('');
+      const chanUrl = p + ['t.','me/','+24JZtsI-WgE5Mjhi'].join('');
+      const gisUrl = p + ['2g','is.ru/novosibirsk/geo/','70000001120506184'].join('');
 
       document.getElementById('c-tg').href = tgBase;
       document.getElementById('c-wa').href = waBase;
       document.getElementById('c-max').href = maxUrl;
       document.getElementById('c-chan').href = chanUrl;
       document.getElementById('c-2gis').href = gisUrl;
+      document.getElementById('map-btn-2gis').href = gisUrl;
       document.getElementById('maxLink').href = maxUrl;
-      document.getElementById('map-2gis').src = mapUrl;
 
       window.openBooking = function(serviceName) {
         const text = encodeURIComponent('Здравствуйте! Хочу записаться в студию «Макадамия» на: ' + serviceName);
