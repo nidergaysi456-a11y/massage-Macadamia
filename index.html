@@ -429,13 +429,13 @@
       const chanUrl = p + ['t.','me/','+24JZtsI-WgE5Mjhi'].join('');
       const gisUrl = p + ['2g','is.ru/novosibirsk/geo/','70000001120506184'].join('');
 
-      document.getElementById('c-tg').href = tgBase;
-      document.getElementById('c-wa').href = waBase;
-      document.getElementById('c-max').href = maxUrl;
-      document.getElementById('c-chan').href = chanUrl;
-      document.getElementById('c-2gis').href = gisUrl;
-      document.getElementById('map-btn-2gis').href = gisUrl;
-      document.getElementById('maxLink').href = maxUrl;
+document.getElementById('c-tg').href = tgBase;
+document.getElementById('c-wa').href = waBase;
+document.getElementById('c-max').href = maxUrl;
+document.getElementById('c-chan').href = chanUrl;
+document.getElementById('map-btn-2gis').href = gisUrl;
+document.getElementById('maxLink').href = maxUrl;
+
 
       window.openBooking = function(serviceName) {
         const text = encodeURIComponent('Здравствуйте! Хочу записаться в студию «Макадамия» на: ' + serviceName);
