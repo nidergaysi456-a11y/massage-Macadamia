@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Макадамия — студия массажа в Новосибирске</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f5efe6;
+      --bg-sand: #e6d3be;
+      --bg-card: #fbf7f2;
+      --text-dark: #3b281e;
+      --text-muted: #6e5749;
+      --accent-olive: #7c846b;
+      --accent-brown: #54392b;
+      --border-soft: rgba(59, 40, 30, 0.14);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 239, 230, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent-olive); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--text-dark); color: #fffaf4; }
+    .btn-primary:hover { background: var(--accent-brown); }
+    .btn-outline { border-color: var(--text-dark); color: var(--text-dark); background: transparent; }
+    .btn-outline:hover { background: var(--text-dark); color: #fffaf4; }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    .hero {
+      padding: 56px 0 72px;
+      background: linear-gradient(120deg, var(--bg-main) 55%, var(--bg-sand) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(124, 132, 107, 0.16);
+      color: #4f5741;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(38px, 5vw, 58px); margin-bottom: 16px; }
+    .hero-slogan {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 26px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .hero p { font-size: 16px; color: var(--text-muted); max-width: 520px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-meta { font-size: 13px; color: var(--text-muted); }
+    .hero-photo {
+      aspect-ratio: 1 / 1;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 20px 45px rgba(59, 40, 30, 0.1);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    section { padding: 72px 0; }
+    .section-head { max-width: 640px; margin-bottom: 40px; }
+    .section-head h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 10px; }
+    .section-head p { color: var(--text-muted); }
+
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .feature-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent-olive); margin-bottom: 14px; }
+    .feature-card h3 { font-size: 24px; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--text-muted); }
+
+    .price-section { background: var(--bg-sand); }
+    .price-group { margin-bottom: 36px; }
+    .price-group:last-child { margin-bottom: 0; }
+    .price-group-title {
+      font-size: 28px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .price-list { display: grid; gap: 12px; }
+    .price-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .price-item.featured { border: 1.5px solid var(--accent-olive); background: #fffcf8; }
+    .price-info h4 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    .price-info span { font-size: 13px; color: var(--text-muted); }
+    .price-right { display: flex; align-items: center; gap: 18px; }
+    .price-cost { font-weight: 600; font-size: 16px; white-space: nowrap; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .gallery-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-sand);
+      aspect-ratio: 4 / 3;
+      position: relative;
+      border: 1px solid var(--border-soft);
+    }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(59, 40, 30, 0.8);
+      color: #fffaf4;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .contacts-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 32px; align-items: stretch; }
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .contact-row strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .messengers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .map-box {
+      min-height: 380px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-sand);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 22, 16, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      border: 1px solid var(--border-soft);
+    }
+    .modal h3 { font-size: 30px; margin-bottom: 8px; }
+    .modal p { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+    .modal-service {
+      background: var(--bg-sand);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .modal-links { display: grid; gap: 10px; }
+
+    footer { border-top: 1px solid var(--border-soft); padding: 28px 0; font-size: 13px; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .contacts-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .features-grid, .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-name">Макадамия</span>
+        <span class="brand-sub">Студия массажа</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#advantages">О студии</a></li>
+        <li><a href="#price">Прайс</a></li>
+        <li><a href="#gallery">Атмосфера</a></li>
+        <li><a href="#contacts">Контакты и 2ГИС</a></li>
+      </ul>
+      <button class="btn btn-primary btn-sm" onclick="openBooking('Консультация и подбор сеанса')">Записаться</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">Новосибирск • Железнодорожная, 15</span>
+        <h1>Студия массажа «Макадамия»</h1>
+        <div class="hero-slogan">Искусство бережного расслабления</div>
+        <p>Индивидуальные сеансы без спешки в уютном пространстве. Душевая до и после процедуры, кедровая фитобочка, массажные свечи и ароматный чай после сеанса.</p>
+        <div class="hero-actions">
+          <a href="#price" class="btn btn-primary">Выбрать программу</a>
+          <button class="btn btn-outline" onclick="openBooking('Запись с первого экрана')">Записаться онлайн</button>
+        </div>
+        <div class="hero-meta">Ежедневно с 11:00 до 22:00 • Офис 93</div>
+      </div>
+      <div class="hero-photo">
+        <img src="photo-hero.jpg" alt="Массажная свеча и орехи макадамии в студии" />
+      </div>
+    </div>
+  </section>
+
+  <section id="advantages">
+    <div class="container">
+      <div class="section-head">
+        <h2>Почему вам у нас понравится</h2>
+        <p>Продумали каждую деталь, чтобы вы могли выдохнуть и полностью перезагрузиться.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-dot"></div>
+          <h3>Никакой спешки</h3>
+          <p>Мы не торопим гостей и не урезаем время сеанса — вы отдыхаете в своём ритме.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-dot"></div>
+          <h3>Глубокая проработка</h3>
+          <p>По вашему желанию чередуем ручные техники с перкуссионным массажёром для максимального расслабления мышц.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-dot"></div>
+          <h3>Премиальный уход</h3>
+          <p>Используем только профессиональные крема, тёплые массажные свечи и натуральные масла.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-dot"></div>
+          <h3>Полный комфорт</h3>
+          <p>В студии есть душевая, которой можно воспользоваться как до, так и после массажа или фитобочки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" class="price-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Услуги и стоимость</h2>
+        <p>Выберите комфортную длительность и формат — поможем подобрать программу под ваш запрос.</p>
+      </div>
+
+      <div class="price-group">
+        <h3 class="price-group-title">Расслабление и комплексы</h3>
+        <div class="price-list">
+          <div class="price-item">
+            <div class="price-info">
+              <h4>Расслабляющий массаж</h4>
+              <span>40 мин / 60 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">2 500 ₽ / 3 000 ₽</span>
+              <button class="btn btn-outline btn-sm" onclick="openBooking('Расслабляющий массаж')">Выбрать</button>
+            </div>
+          </div>
+
+          <div class="price-item">
+            <div class="price-info">
+              <h4>Общий массаж задней поверхности тела</h4>
+              <span>Спина, ШВЗ, ноги, стопы • 1,5 часа</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">4 500 ₽</span>
+              <button class="btn btn-outline btn-sm" onclick="openBooking('Общий массаж задней поверхности (1,5 ч)')">Выбрать</button>
+            </div>
+          </div>
+
+          <div class="price-item featured">
+            <div class="price-info">
+              <h4>Комплекс «Погружение»</h4>
+              <span>Полная проработка всего тела • 2,5 часа</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">6 000 ₽</span>
+              <button class="btn btn-primary btn-sm" onclick="openBooking('Комплекс Погружение (2,5 ч)')">Выбрать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-group">
+        <h3 class="price-group-title">Проработка отдельных зон и тонус</h3>
+        <div class="price-list">
+          <div class="price-item">
+            <div class="price-info">
+              <h4>Шейно-воротниковая зона</h4>
+              <span>30 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">1 300 ₽</span>
+              <button class="btn btn-outline btn-sm" onclick="openBooking('Шейно-воротниковая зона (30 мин)')">Выбрать</button>
+            </div>
+          </div>
+
+          <div class="price-item">
+            <div class="price-info">
+              <h4>Классический массаж спины</h4>
+              <span>60 мин / 1,5 часа</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">3 000 ₽ / 4 500 ₽</span>
+              <button class="btn btn-outline btn-sm" onclick="openBooking('Классический массаж спины')">Выбрать</button>
+            </div>
+          </div>
+
+          <div class="price-item">
+            <div class="price-info">
+              <h4>Проработка отдельной зоны</h4>
+              <span>Поясница, ноги и др. • 60 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">3 000 ₽</span>
+              <button class="btn btn-outline btn-sm" onclick="openBooking('Проработка отдельной зоны (60 мин)')">Выбрать</button>
+            </div>
+          </div>
+
+          <div class="price-item">
+            <div class="price-info">
+              <h4>Антицеллюлитный массаж</h4>
+              <span>60 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">3 000 ₽</span>
+              <button class="btn btn-outline btn-sm" onclick="openBooking('Антицеллюлитный массаж (60 мин)')">Выбрать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-group">
+        <h3 class="price-group-title">Дополнения к сеансу</h3>
+        <div class="price-list">
+          <div class="price-item">
+            <div class="price-info">
+              <h4>Фитобочка</h4>
+              <span>Мягкий прогрев перед или после массажа</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">800 ₽</span>
+              <button class="btn btn-outline btn-sm" onclick="openBooking('Фитобочка')">Добавить</button>
+            </div>
+          </div>
+
+          <div class="price-item">
+            <div class="price-info">
+              <h4>Чайная церемония</h4>
+              <span>Спокойный отдых после процедуры</span>
+            </div>
+            <div class="price-right">
+              <span class="price-cost">В подарок к сеансу</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <h2>Пространство и детали</h2>
+        <p>Живые кадры нашей студии: кедровая фитобочка, душевая, свечи с маслом макадамии и оборудование.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="photo-1.jpg" alt="Кабинет и кедровая фитобочка" />
+          <div class="gallery-caption">Кабинет и кедровая фитобочка</div>
+        </div>
+        <div class="gallery-card">
+          <img src="photo-2.jpg" alt="Зона умывания, душ и чайный уголок" />
+          <div class="gallery-caption">Душевая, зона умывания и чайный сет</div>
+        </div>
+        <div class="gallery-card">
+          <img src="photo-3.jpg" alt="Массажная свеча и свежие полотенца" />
+          <div class="gallery-caption">Массажные свечи и свежие полотенца</div>
+        </div>
+        <div class="gallery-card">
+          <img src="photo-4.jpg" alt="Подготовка места к сеансу" />
+          <div class="gallery-caption">Одноразовые расходники и стерильность</div>
+        </div>
+        <div class="gallery-card">
+          <img src="photo-5.jpg" alt="Перкуссионный массажёр" />
+          <div class="gallery-caption">Перкуссионный массаж для глубоких мышц</div>
+        </div>
+        <div class="gallery-card">
+          <img src="photo-6.jpg" alt="Натуральные масла макадамии" />
+          <div class="gallery-caption">Натуральные масла и тёплый воск</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как нас найти</h2>
+        <p>Железнодорожный район Новосибирска — ждём вас по предварительной записи.</p>
+      </div>
+      <div class="contacts-grid">
+        <div class="contact-box">
+          <div class="contact-row">
+            <strong>Адрес</strong>
+            <div>г. Новосибирск, ул. Железнодорожная, 15, офис 93</div>
+          </div>
+          <div class="contact-row">
+            <strong>Режим работы</strong>
+            <div>Ежедневно с 11:00 до 22:00</div>
+          </div>
+          <div class="contact-row">
+            <strong>Телефон</strong>
+            <div><a href="tel:+79963762479" style="color:inherit;text-decoration:none;font-weight:600;">+7 (996) 376-24-79</a></div>
+          </div>
+          <div class="contact-row">
+            <strong>Запись, канал и отзывы в 2ГИС</strong>
+            <div class="messengers">
+              <a class="btn btn-primary btn-sm" href="https://t.me" target="_blank">Написать в Telegram</a>
+              <a class="btn btn-outline btn-sm" href="https://wa.me" target="_blank">WhatsApp</a>
+              <a class="btn btn-outline btn-sm" href="https://t.me" target="_blank">Канал в Telegram</a>
+              <a class="btn btn-outline btn-sm" href="https://2gis.ru" target="_blank">Мы в 2ГИС</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            src="https://2gis.com"
+            width="100%"
+            height="100%"
+            frameborder="0"
+            style="min-height: 380px; display: block;">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>© Студия массажа «Макадамия», Новосибирск</span>
+      <span>Услуги носят эстетический и оздоровительный (немедицинский) характер</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="bookingModal" onclick="if(event.target===this) closeBooking()">
+    <div class="modal">
+      <h3>Записаться на сеанс</h3>
+      <p>Выберите удобный мессенджер — услуга уже подставлена в сообщение:</p>
+      <div class="modal-service" id="selectedService">Расслабляющий массаж</div>
+      <div class="modal-links">
+        <a id="tgLink" class="btn btn-primary" href="#" target="_blank">Написать в Telegram</a>
+        <a id="waLink" class="btn btn-outline" href="#" target="_blank">Написать в WhatsApp</a>
+        <button class="btn btn-sm" style="background:transparent;color:var(--text-muted);" onclick="closeBooking()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openBooking(serviceName) {
+      const text = encodeURIComponent(`Здравствуйте! Хочу записаться в студию «Макадамия» на: ${serviceName}`);
+      document.getElementById('selectedService').textContent = serviceName;
+      document.getElementById('tgLink').href = `https://t.me{text}`;
+      document.getElementById('waLink').href = `https://wa.me{text}`;
+      document.getElementById('bookingModal').classList.add('open');
+    }
+    function closeBooking() {
+      document.getElementById('bookingModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
